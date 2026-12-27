@@ -9,11 +9,11 @@ from fastapi import HTTPException
 def registra_motoboy(db:Session,motoboy:MotoboyCreate):
 
     try:
-        novo = Motoboy(**motoboy.dict())
+        novo = Motoboy(**motoboy.model_dump())
         salvar_objeto(db,novo)
         return 'objeto salvo'
-    except Exception as e:
-        return f'erro interno {e}'
+    except Exception:
+        raise HTTPException(status_code=500, detail='Erro interno no servidor')
 
 
 def lista_motoboy(db:Session):
@@ -21,8 +21,8 @@ def lista_motoboy(db:Session):
     try:
         lista = lista_motoboys_repository(db)
         return lista
-    except Exception as e:
-        return f'erro interno {e}'
+    except Exception:
+        raise HTTPException(status_code=500, detail='Erro interno no servidor')
 
 
 def resposta_motoboy(db:Session,id:int):
