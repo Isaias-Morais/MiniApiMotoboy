@@ -21,7 +21,7 @@ async def list_motoboy(db: Session = Depends(get_db)):
     return lista_motoboy(db)
 
 @router.delete('/{id}',response_model=MotoboyDelete)
-async def delete_motoboy(id:int,db : Session = Depends(get_db)):
+async def delete_motoboy_route(id:int,db : Session = Depends(get_db)):
     return delete_motoboy(db,id)
 
 
